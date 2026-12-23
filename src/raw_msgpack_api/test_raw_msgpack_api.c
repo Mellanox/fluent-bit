@@ -126,7 +126,8 @@ int main(int argc, char **argv) {
     // ==================================================================================
 
 
-    for (int i = 2; i < 10; i++) {
+    int i;
+    for (i = 2; i < 10; i++) {
         msgpack_sbuffer sbuf;
         msgpack_sbuffer_init(&sbuf);
 
