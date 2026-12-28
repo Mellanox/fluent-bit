@@ -709,7 +709,10 @@ if(FLB_BINARY)
 
 endif()
 
-if(FLB_RAW_MSGPACK_API)
+# raw_msgpack_api and collectx_plugin_api link against fluent-bit-shared, which only exists with FLB_SHARED_LIB.
+if(FLB_RAW_MSGPACK_API AND FLB_SHARED_LIB)
   add_subdirectory(raw_msgpack_api)
   add_subdirectory(collectx_plugin_api)
+elseif(FLB_RAW_MSGPACK_API)
+  message(STATUS "FLB_RAW_MSGPACK_API needs FLB_SHARED_LIB: raw_msgpack_api and collectx_plugin_api are not built")
 endif()
